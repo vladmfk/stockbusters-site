@@ -1,0 +1,60 @@
+/* 1. Tag selector: Black background and clean light text across all pages */
+body {
+    background-color: #0b0e11;
+    color: #e9ecef;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* 2. Class selector: Dark green navbar with a gold bottom border */
+.sb-navbar {
+    background-color: #0f2e1d;
+    border-bottom: 2px solid #d4af37;
+}
+
+/* 3. ID selector: Hero banner on index.html */
+#hero-section {
+    background-color: #12261c;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    padding: 45px 20px;
+    margin-top: 25px;
+}
+
+/* 4. Class selector: Gold accent text */
+.gold-text {
+    color: #d4af37;
+}
+
+/* 5. Class selector: Custom cards for features and news */
+.sb-card {
+    background-color: #14191f;
+    border: 1px solid #1e4d33;
+    border-radius: 8px;
+    color: #e9ecef;
+    transition: border-color 0.2s ease;
+}
+
+/* 6. Pseudo-class selector: Highlight card border in gold on hover */
+.sb-card:hover {
+    border-color: #d4af37;
+}
+
+/* 7. Descendant selector: Style links inside the footer */
+footer a {
+    color: #d4af37;
+    text-decoration: none;
+}
+
+/* 8. Tag selector: Footer spacing and dark green background */
+footer {
+    background-color: #0f2e1d;
+    border-top: 2px solid #d4af37;
+    margin-top: 50px;
+    padding: 20px 0;
+}
+
+/* Makes the image's dark background dissolve seamlessly into the page background */
+.logo-blend {
+    mix-blend-mode: lighten;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>News - stockbusters.org</title>
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sb-navbar">
+            <div class="container">
+                <a class="navbar-brand fw-bold gold-text" href="index.html">stockbusters.org</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="news.html">News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- TradingView Ticker Tape Banner -->
+        <div class="ticker-wrapper">
+            <div id="tv-ticker" class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="container mt-5">
+            <h1 class="gold-text">Market News &amp; Watchlist</h1>
+            <p>Real-time market headlines and top stories on the StockBusters radar.</p>
+
+            <!-- Live TradingView Market Headlines -->
+            <h2 class="h4 gold-text mt-4">Live Market Headlines</h2>
+            <div id="tv-news" class="tradingview-widget-container mt-3">
+                <div class="tradingview-widget-container__widget"></div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center">
+            <div class="container">
+                <p class="mb-0">&copy; 2026 <a href="index.html">stockbusters.org</a> | For educational purposes only.</p>
+            </div>
+        </footer>
+
+        <!-- JavaScript for Ticker Tape & Live Market Headlines -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // 1. Load TradingView Ticker Tape
+                const tvScript = document.createElement("script");
+                tvScript.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
+                tvScript.async = true;
+                tvScript.text = JSON.stringify({
+                    symbols: [
+                        { proName: "FX_IDC:USDRON", title: "USD / RON" },
+                        { proName: "FX_IDC:EURRON", title: "EUR / RON" },
+                        { proName: "TVC:GOLD", title: "Gold (USD/oz)" },
+                        { proName: "NASDAQ:AAPL", title: "Apple" },
+                        { proName: "NASDAQ:NVDA", title: "NVIDIA" },
+                        { proName: "FOREXCOM:SPXUSD", title: "S&P 500" }
+                    ],
+                    showSymbolLogo: true,
+                    isTransparent: true,
+                    displayMode: "regular",
+                    colorTheme: "dark",
+                    locale: "en"
+                });
+                document.getElementById("tv-ticker").appendChild(tvScript);
+
+                // 2. Load TradingView Live Market Headlines
+                const newsScript = document.createElement("script");
+                newsScript.src = "https://s3.tradingview.com/external-embedding/embed-widget-timeline.js";
+                newsScript.async = true;
+                newsScript.text = JSON.stringify({
+                    feedMode: "all_symbols",
+                    isTransparent: true,
+                    displayMode: "regular",
+                    width: "100%",
+                    height: 450,
+                    colorTheme: "dark",
+                    locale: "en"
+                });
+                document.getElementById("tv-news").appendChild(newsScript);
+            });
+        </script>
+    </body>
+</html>
